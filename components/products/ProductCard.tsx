@@ -54,7 +54,7 @@ export function ProductCard({ product, onOpen, showSizes = true, priority, headi
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <H className="font-display text-xl leading-tight font-medium text-ink">
-            <button type="button" onClick={() => onOpen(product, sizeId)} className="text-left transition hover:text-tomato-700">
+            <button type="button" onClick={() => onOpen(product, sizeId)} className="-my-1.5 py-1.5 text-left transition hover:text-tomato-700">
               {product.name}
             </button>
           </H>
@@ -74,13 +74,13 @@ export function ProductCard({ product, onOpen, showSizes = true, priority, headi
               <SizeSelector sizes={product.sizes} value={sizeId} onChange={setSizeId} legend={t.product.chooseSize} locale={locale} variant="compact" />
             </div>
           ) : null}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               disabled={!product.available}
               onClick={() => add({ kind: 'product', refId: product.id, sizeId: showSizes ? size.id : defaultSize.id })}
               className={cn(
-                'inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-tomato-600 px-4 text-sm font-semibold text-white transition hover:bg-tomato-700 active:scale-[0.98] disabled:opacity-50',
+                'inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-tomato-600 px-3 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-tomato-700 active:scale-[0.98] disabled:opacity-50',
               )}
             >
               <Plus className="size-4" aria-hidden />
@@ -89,7 +89,7 @@ export function ProductCard({ product, onOpen, showSizes = true, priority, headi
             <button
               type="button"
               onClick={() => onOpen(product, sizeId)}
-              className="inline-flex h-11 items-center rounded-full border border-ink/15 px-4 text-sm font-semibold text-ink transition hover:border-ink/40"
+              className="inline-flex h-11 shrink-0 items-center rounded-full border border-ink/15 px-3.5 text-sm font-semibold whitespace-nowrap text-ink transition hover:border-ink/40"
             >
               {t.product.viewDetails}
             </button>

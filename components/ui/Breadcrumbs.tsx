@@ -13,7 +13,7 @@ export function Breadcrumbs({ items, label }: { items: { name: string; path: str
                 <span aria-current="page" className="font-medium text-ink">{item.name}</span>
               ) : (
                 <>
-                  <Link href={item.path} className="hover:text-ink">{item.name}</Link>
+                  <Link href={item.path} className="-mx-1.5 -my-2 inline-block px-1.5 py-2 hover:text-ink">{item.name}</Link>
                   <ChevronRight className="size-3.5" aria-hidden />
                 </>
               )}

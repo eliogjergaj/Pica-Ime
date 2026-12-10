@@ -23,7 +23,7 @@ export function CartButton({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
     >
       <ShoppingBag className="size-[1.35rem]" aria-hidden />
       {count > 0 ? (
-        <span key={count} className="absolute top-0.5 right-0.5 grid min-w-5 animate-pop place-items-center rounded-full bg-tomato-600 px-1 text-[0.68rem] leading-5 font-bold text-white tabular-nums">
+        <span key={count} className="absolute top-0 right-0 grid min-w-5 animate-pop place-items-center rounded-full bg-tomato-600 px-1 text-xs leading-5 font-bold text-white tabular-nums">
           {count}
         </span>
       ) : null}

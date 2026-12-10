@@ -9,7 +9,7 @@ export function Logo({ tagline, inverted = false, className }: { tagline: string
         <span className={cn('font-display text-[1.45rem] font-semibold tracking-[0.06em]', inverted ? 'text-white' : 'text-ink')}>
           PICA <span className="text-tomato-600 italic">IME</span>
         </span>
-        <span className={cn('mt-1 text-[0.6rem] font-semibold tracking-[0.28em] uppercase', inverted ? 'text-white/60' : 'text-ink-muted')}>
+        <span className={cn('mt-1 text-[0.6875rem] font-semibold tracking-[0.22em] uppercase', inverted ? 'text-white/60' : 'text-ink-muted')}>
           {tagline}
         </span>
       </span>

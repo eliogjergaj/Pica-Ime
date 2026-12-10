@@ -35,7 +35,7 @@ export function ContactPreview({ locale, dict, settings: restaurant }: { locale:
                   {c.directions}
                 </a>
               </div>
-              <Link href={localizedPath('contact', locale)} className="mt-6 inline-block text-sm font-semibold text-white/80 underline underline-offset-4 hover:text-white">
+              <Link href={localizedPath('contact', locale)} className="mt-4 inline-block py-2 text-sm font-semibold text-white/80 underline underline-offset-4 hover:text-white">
                 {c.moreInfo}
               </Link>
             </div>

@@ -181,9 +181,9 @@ export function CheckoutForm() {
       </div>
 
       <aside aria-labelledby="summary-title" className="rounded-3xl bg-white p-6 shadow-card sm:p-8 lg:sticky lg:top-28">
-        <div className="flex items-center justify-between">
-          <h2 id="summary-title" className="font-display text-2xl">{c.summary}</h2>
-          <Link href={localizedPath('menu', locale)} className="text-sm font-semibold text-tomato-700 underline-offset-4 hover:underline">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="summary-title" className="font-display text-xl sm:text-2xl">{c.summary}</h2>
+          <Link href={localizedPath('menu', locale)} className="-my-2 shrink-0 py-2 text-sm font-semibold whitespace-nowrap text-tomato-700 underline-offset-4 hover:underline">
             {c.editCart}
           </Link>
         </div>
@@ -200,7 +200,7 @@ export function CheckoutForm() {
             {fill(c.minimumNotMet, { amount: formatPrice(restaurant.delivery.minimumOrder, locale) })}
           </p>
         ) : null}
-        <button type="submit" disabled={minimumNotMet} className="mt-6 inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-tomato-600 px-6 font-semibold text-white shadow-[0_8px_20px_-8px_rgb(179_38_30/0.7)] transition hover:bg-tomato-700 active:scale-[0.99] disabled:opacity-50">
+        <button type="submit" disabled={minimumNotMet} className="mt-6 inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-tomato-600 px-4 text-[0.95rem] font-semibold whitespace-nowrap sm:text-base text-white shadow-[0_8px_20px_-8px_rgb(179_38_30/0.7)] transition hover:bg-tomato-700 active:scale-[0.99] disabled:opacity-50">
           <MessageCircle className="size-5" aria-hidden />
           {c.submit}
         </button>

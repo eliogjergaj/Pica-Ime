@@ -32,7 +32,7 @@ export function ContactDetails({ locale, dict, settings: restaurant, inverted = 
         <div>
           <dt className={title}>{c.phone}</dt>
           <dd className={cn('mt-1 text-sm', muted)}>
-            <a href={`tel:${restaurant.phoneE164}`} className="underline-offset-4 hover:underline">{restaurant.phoneDisplay}</a>
+            <a href={`tel:${restaurant.phoneE164}`} className="-my-2 inline-block py-2 underline-offset-4 hover:underline">{restaurant.phoneDisplay}</a>
           </dd>
         </div>
       </div>

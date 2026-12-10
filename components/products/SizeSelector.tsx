@@ -21,7 +21,7 @@ export function SizeSelector({ sizes, value, onChange, legend, locale, variant =
   return (
     <fieldset>
       <legend className={variant === 'compact' ? 'sr-only' : 'mb-3 text-sm font-semibold text-ink'}>{legend}</legend>
-      <div className={cn(variant === 'compact' ? 'flex flex-wrap gap-1.5' : 'grid grid-cols-2 gap-2 sm:grid-cols-4')}>
+      <div className={cn(variant === 'compact' ? 'flex gap-1.5' : 'grid grid-cols-2 gap-2 sm:grid-cols-4')}>
         {sizes.map((s) => {
           const checked = s.id === value;
           return (
@@ -29,7 +29,7 @@ export function SizeSelector({ sizes, value, onChange, legend, locale, variant =
               key={s.id}
               className={cn(
                 'relative cursor-pointer rounded-xl border text-center transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-tomato-600 has-[:focus-visible]:ring-offset-2',
-                variant === 'compact' ? 'px-2.5 py-1 text-xs font-semibold' : 'px-3 py-2.5',
+                variant === 'compact' ? 'inline-flex min-h-9 min-w-0 flex-1 items-center justify-center px-1.5 text-xs font-semibold whitespace-nowrap' : 'px-3 py-2.5',
                 checked ? 'border-ink bg-ink text-white' : 'border-beige-300 bg-white text-ink-soft hover:border-ink/40 hover:text-ink',
               )}
             >
