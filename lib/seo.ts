@@ -19,15 +19,10 @@ interface BuildMetadataOptions {
   /** Override the default social image. */
   image?: { url: string; alt: string };
   noindex?: boolean;
-  /** Title/description saved in the admin panel (page_seo); falls back to the dictionary. */
-  override?: { title: string; description: string };
 }
 
-export function buildMetadata({ locale, route, dict, image, noindex, override }: BuildMetadataOptions): Metadata {
-  const meta = {
-    title: override?.title?.trim() || dict.meta[route].title,
-    description: override?.description?.trim() || dict.meta[route].description,
-  };
+export function buildMetadata({ locale, route, dict, image, noindex }: BuildMetadataOptions): Metadata {
+  const meta = dict.meta[route];
   const canonical = absoluteUrl(localizedPath(route, locale));
   const ogImage = image ?? { url: siteConfig.ogImage, alt: dict.hero.imageAlt };
   const otherLocales = locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale);

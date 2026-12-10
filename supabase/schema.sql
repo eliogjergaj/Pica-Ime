@@ -136,21 +136,11 @@ create table if not exists public.restaurant_settings (
   updated_at         timestamptz not null default now()
 );
 
--- ─── Localized page SEO (optional overrides of the dictionary metadata) ─────
-create table if not exists public.page_seo (
-  route_key    text not null check (route_key in ('home', 'menu', 'about', 'offers', 'contact')),
-  locale       text not null check (locale in ('sq', 'en')),
-  title        text not null check (char_length(title) <= 70),
-  description  text not null check (char_length(description) <= 170),
-  updated_at   timestamptz not null default now(),
-  primary key (route_key, locale)
-);
-
 -- ─── updated_at triggers ────────────────────────────────────────────────────
 do $$
 declare t text;
 begin
-  foreach t in array array['categories', 'products', 'offers', 'restaurant_settings', 'page_seo'] loop
+  foreach t in array array['categories', 'products', 'offers', 'restaurant_settings'] loop
     execute format('drop trigger if exists %1$s_updated_at on public.%1$s', t);
     execute format('create trigger %1$s_updated_at before update on public.%1$s for each row execute function public.set_updated_at()', t);
   end loop;
@@ -163,7 +153,6 @@ alter table public.products            enable row level security;
 alter table public.product_sizes       enable row level security;
 alter table public.offers              enable row level security;
 alter table public.restaurant_settings enable row level security;
-alter table public.page_seo            enable row level security;
 
 -- Public read access (published content only)
 drop policy if exists "public read categories" on public.categories;
@@ -182,14 +171,11 @@ create policy "public read active offers" on public.offers for select
 drop policy if exists "public read settings" on public.restaurant_settings;
 create policy "public read settings" on public.restaurant_settings for select using (true);
 
-drop policy if exists "public read seo" on public.page_seo;
-create policy "public read seo" on public.page_seo for select using (true);
-
 -- Admin full access
 do $$
 declare t text;
 begin
-  foreach t in array array['categories', 'products', 'product_sizes', 'offers', 'restaurant_settings', 'page_seo'] loop
+  foreach t in array array['categories', 'products', 'product_sizes', 'offers', 'restaurant_settings'] loop
     execute format('drop policy if exists "admin write %1$s" on public.%1$s', t);
     execute format('create policy "admin write %1$s" on public.%1$s for all to authenticated using (public.is_admin()) with check (public.is_admin())', t);
   end loop;

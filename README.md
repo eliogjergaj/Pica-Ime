@@ -131,7 +131,7 @@ proxy.ts       "/" → "/sq/" redirect (Next 16 "proxy", formerly middleware)
 1. Create a Supabase project and run `supabase/schema.sql`, then `supabase/migrations/002_admin.sql`, then `supabase/seed.sql` in the SQL editor.
 2. Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` and redeploy. The menu is then served from the database.
 
-The tables are `categories`, `products`, `product_sizes` (per-size prices), `offers` (with `active` and optional `starts_at`/`ends_at`), `restaurant_settings` (a single row), `page_seo` (optional per-language overrides) and `admin_users`. Every content table has bilingual columns. RLS gives the public read-only access (active offers only), and writes require an authenticated user listed in `admin_users`. A public `menu-images` storage bucket holds product photos, with uploads restricted to admins.
+The tables are `categories`, `products`, `product_sizes` (per-size prices), `offers` (with `active` and optional `starts_at`/`ends_at`), `restaurant_settings` (a single row) and `admin_users`. Every content table has bilingual columns. RLS gives the public read-only access (active offers only), and writes require an authenticated user listed in `admin_users`. A public `menu-images` storage bucket holds product photos, with uploads restricted to admins.
 
 > Not verified here: the SQL files were written for Supabase Postgres but have not been run against a live database in this environment. The app code that reads them was tested with an unreachable Supabase URL, where it fell back correctly.
 

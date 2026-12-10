@@ -106,23 +106,3 @@ export const getSettings = cache(async (): Promise<RestaurantSettings> => {
     return defaultSettings;
   }
 });
-
-export interface SeoOverride {
-  title: string;
-  description: string;
-}
-
-/** Per-page, per-language SEO overrides saved from the admin panel. */
-export const getSeoOverrides = cache(async (): Promise<Map<string, SeoOverride>> => {
-  const map = new Map<string, SeoOverride>();
-  const db = getPublicClient();
-  if (!db) return map;
-  try {
-    const { data, error } = await db.from('page_seo').select('route_key, locale, title, description');
-    if (error) throw error;
-    for (const r of data ?? []) map.set(`${r.route_key}:${r.locale}`, { title: r.title, description: r.description });
-  } catch {
-    /* fall back to dictionary metadata */
-  }
-  return map;
-});

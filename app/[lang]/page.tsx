@@ -4,7 +4,7 @@ import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { buildMetadata } from '@/lib/seo';
 import { getCatalog, getFeaturedProducts } from '@/lib/data/catalog';
-import { getSeoOverrides, getSettings } from '@/lib/data/settings';
+import { getSettings } from '@/lib/data/settings';
 import { localizeOffer, localizeProduct } from '@/lib/localize';
 import { Hero } from '@/components/homepage/Hero';
 import { FeaturedProducts } from '@/components/homepage/FeaturedProducts';
@@ -16,8 +16,7 @@ import { ContactPreview } from '@/components/homepage/ContactPreview';
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const overrides = await getSeoOverrides();
-  return buildMetadata({ locale: lang, route: 'home', dict: getDictionary(lang), override: overrides.get(`home:${lang}`) });
+  return buildMetadata({ locale: lang, route: 'home', dict: getDictionary(lang) });
 }
 
 export default async function HomePage({ params }: PageProps<'/[lang]'>) {

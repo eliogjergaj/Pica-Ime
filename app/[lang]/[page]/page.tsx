@@ -4,7 +4,6 @@ import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { pageStaticParams, routeKeyFromSlug } from '@/i18n/routes';
 import { buildMetadata } from '@/lib/seo';
-import { getSeoOverrides } from '@/lib/data/settings';
 import { MenuView } from '@/components/pages/MenuView';
 import { AboutView } from '@/components/pages/AboutView';
 import { OffersView } from '@/components/pages/OffersView';
@@ -32,8 +31,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[page]'>):
   const r = resolve(lang, page);
   if (!r) return {};
   const dict = getDictionary(r.locale);
-  const overrides = await getSeoOverrides();
-  return buildMetadata({ locale: r.locale, route: r.key, dict, noindex: r.key === 'checkout', override: overrides.get(`${r.key}:${r.locale}`) });
+  return buildMetadata({ locale: r.locale, route: r.key, dict, noindex: r.key === 'checkout' });
 }
 
 export default async function LocalizedPage({ params }: PageProps<'/[lang]/[page]'>) {
