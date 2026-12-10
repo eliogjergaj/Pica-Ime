@@ -109,10 +109,3 @@ export interface SettingsInput {
   instagram_url: string;
   facebook_url: string;
 }
-
-export interface SeoInput {
-  route_key: string;
-  locale: 'sq' | 'en';
-  title: string;
-  description: string;
-}

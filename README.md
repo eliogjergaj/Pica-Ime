@@ -146,7 +146,6 @@ The restaurant owner manages the site at **`https://<domain>/admin/`**, with no 
 | **Kategoritë** | Add, rename, describe and delete categories. Reorder with arrows. A category that still has products can't be deleted |
 | **Ofertat** | Add, edit and delete offers. Active switch, optional start and end dates, regular price with automatic saving percentage |
 | **Restoranti** | Name, WhatsApp number for orders, phones, e-mail, address, map coordinates, opening hours, delivery fee, free-delivery threshold, minimum order, delivery time and area, social links, demo-notice switch |
-| **SEO** | Google title and description per page and language, with character counters and a Google-style preview. Empty fields use the built-in text |
 | **Llogaria** | Change password |
 
 Every save refreshes all public pages immediately (`revalidatePath`).

@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createAdminClient, getAdminSession, type AdminSession } from './supabase';
-import type { ActionResult, CategoryInput, OfferInput, ProductInput, SeoInput, SettingsInput } from './types';
+import type { ActionResult, CategoryInput, OfferInput, ProductInput, SettingsInput } from './types';
 import { daysOfWeek } from '@/config/restaurant';
 import { slugify } from './slug';
 
@@ -404,29 +404,4 @@ export async function saveSettings(input: SettingsInput): Promise<ActionResult> 
   if (error) return dbError(error);
   refreshSite();
   return { ok: true, message: 'Cilësimet u ruajtën. Faqja u përditësua.' };
-}
-
-/* ───────────────────────── SEO ───────────────────────── */
-
-export async function saveSeo(entries: SeoInput[]): Promise<ActionResult> {
-  const s = await session();
-  if (isFail(s)) return s;
-  const routes = ['home', 'menu', 'about', 'offers', 'contact'];
-  const valid = (Array.isArray(entries) ? entries : []).filter((e) => routes.includes(e.route_key) && (e.locale === 'sq' || e.locale === 'en'));
-  const toSave = valid.map((e) => ({ route_key: e.route_key, locale: e.locale, title: clean(e.title, 70), description: clean(e.description, 170) }));
-  const filled = toSave.filter((e) => e.title && e.description);
-  const empty = toSave.filter((e) => !e.title && !e.description);
-  if (toSave.some((e) => (e.title && !e.description) || (!e.title && e.description))) {
-    return fail('Për çdo faqe plotësoni edhe titullin edhe përshkrimin, ose lërini të dyja bosh për tekstin standard.');
-  }
-  if (filled.length) {
-    const { error } = await s.db.from('page_seo').upsert(filled, { onConflict: 'route_key,locale' });
-    if (error) return dbError(error);
-  }
-  for (const e of empty) {
-    const { error } = await s.db.from('page_seo').delete().eq('route_key', e.route_key).eq('locale', e.locale);
-    if (error) return dbError(error);
-  }
-  refreshSite();
-  return { ok: true, message: 'Të dhënat SEO u ruajtën.' };
 }

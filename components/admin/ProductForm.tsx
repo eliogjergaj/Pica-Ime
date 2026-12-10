@@ -207,7 +207,7 @@ export function ProductForm({ initial, categories, supabase, isNew }: Props) {
       </Card>
 
       <details className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-ink/5 sm:p-7">
-        <summary className="cursor-pointer text-base font-semibold">Opsione të avancuara (SEO dhe aksesueshmëri)</summary>
+        <summary className="cursor-pointer text-base font-semibold">Opsione të avancuara (opsionale)</summary>
         <div className="mt-5 space-y-5">
           <TextInput
             label="Adresa e produktit (slug)"

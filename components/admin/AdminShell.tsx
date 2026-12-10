@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
-import { ExternalLink, Gauge, LayoutGrid, LogOut, Menu, Pizza, Search, Settings, Tag, UserRound, X } from 'lucide-react';
+import { ExternalLink, Gauge, LayoutGrid, LogOut, Menu, Pizza, Settings, Tag, UserRound, X } from 'lucide-react';
 import { LogoMark } from '@/components/ui/LogoMark';
 import { ToastProvider } from './ui';
 import { signOut } from '@/lib/admin/actions';
@@ -15,7 +15,6 @@ const nav = [
   { href: '/admin/categories/', label: 'Kategoritë', icon: LayoutGrid },
   { href: '/admin/offers/', label: 'Ofertat', icon: Tag },
   { href: '/admin/settings/', label: 'Restoranti', icon: Settings },
-  { href: '/admin/seo/', label: 'SEO', icon: Search },
   { href: '/admin/account/', label: 'Llogaria', icon: UserRound },
 ];
 

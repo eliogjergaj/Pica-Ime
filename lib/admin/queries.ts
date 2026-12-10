@@ -98,8 +98,3 @@ export async function getSettingsRow(db: AdminSession['db']) {
   const { data } = await db.from('restaurant_settings').select('*').maybeSingle();
   return data as Record<string, unknown> | null;
 }
-
-export async function listSeo(db: AdminSession['db']) {
-  const { data } = await db.from('page_seo').select('route_key, locale, title, description');
-  return (data ?? []) as { route_key: string; locale: 'sq' | 'en'; title: string; description: string }[];
-}
