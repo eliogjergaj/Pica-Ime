@@ -35,11 +35,7 @@ const en: Dictionary = {
   },
 
   common: {
-    currencySuffix: 'ALL',
-    from: 'from',
     close: 'Close',
-    back: 'Back',
-    or: 'or',
     demoNotice: 'Demo website: the address, phone and WhatsApp number are fictional.',
   },
 
@@ -85,7 +81,6 @@ const en: Dictionary = {
   product: {
     from: 'from',
     addToCart: 'Add to cart',
-    addShort: 'Add',
     added: 'Added to cart',
     viewDetails: 'View details',
     detailsOf: '{name} details',
@@ -100,7 +95,6 @@ const en: Dictionary = {
     badges: { bestseller: 'Bestseller', new: 'New', spicy: 'Spicy', chef: "Chef's pick" },
     unavailable: 'Temporarily unavailable',
     allergyNote: 'Have an allergy or want an ingredient left out? Add it to your order notes.',
-    total: 'Total',
   },
 
   highlights: {
@@ -227,8 +221,6 @@ const en: Dictionary = {
     email: 'Email',
     social: 'Follow us',
     mapTitle: 'Map: PICA IME location',
-    mapLoad: 'Show map',
-    mapConsent: 'The map is loaded from Google Maps.',
     openInMaps: 'Open in Google Maps',
     form: {
       title: 'Send us a message',
@@ -330,12 +322,6 @@ const en: Dictionary = {
   },
 
   breadcrumbs: { home: 'Home' },
-
-  notFound: {
-    title: 'Page not found',
-    text: 'The page you are looking for doesn’t exist or has moved.',
-    back: 'Back to the homepage',
-  },
 };
 
 export default en;

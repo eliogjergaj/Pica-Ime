@@ -37,11 +37,7 @@ const sq = {
   },
 
   common: {
-    currencySuffix: 'lekë',
-    from: 'nga',
     close: 'Mbyll',
-    back: 'Kthehu',
-    or: 'ose',
     demoNotice: 'Faqe demonstruese: adresa, telefoni dhe numri i WhatsApp janë fiktivë.',
   },
 
@@ -87,7 +83,6 @@ const sq = {
   product: {
     from: 'nga',
     addToCart: 'Shto në shportë',
-    addShort: 'Shto',
     added: 'U shtua në shportë',
     viewDetails: 'Shiko detajet',
     detailsOf: 'Detajet e {name}',
@@ -102,7 +97,6 @@ const sq = {
     badges: { bestseller: 'Më e shitura', new: 'E re', spicy: 'Pikante', chef: 'Zgjedhja e shefit' },
     unavailable: 'Përkohësisht e padisponueshme',
     allergyNote: 'Keni alergji ose doni të hiqni një përbërës? Shkruajeni te shënimet e porosisë.',
-    total: 'Totali',
   },
 
   highlights: {
@@ -229,8 +223,6 @@ const sq = {
     email: 'Email',
     social: 'Na ndiqni',
     mapTitle: 'Harta: vendndodhja e PICA IME',
-    mapLoad: 'Shfaq hartën',
-    mapConsent: 'Harta ngarkohet nga Google Maps.',
     openInMaps: 'Hap në Google Maps',
     form: {
       title: 'Dërgoni një mesazh',
@@ -332,12 +324,6 @@ const sq = {
   },
 
   breadcrumbs: { home: 'Kreu' },
-
-  notFound: {
-    title: 'Faqja nuk u gjet',
-    text: 'Faqja që kërkoni nuk ekziston ose është zhvendosur.',
-    back: 'Kthehu në faqen kryesore',
-  },
 };
 
 export default sq;

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useId, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import { createContext, useCallback, useContext, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
@@ -100,15 +100,6 @@ export function TextInput({ label, hint, className, ...props }: { label: string;
   return (
     <Field label={label} hint={hint} className={className} htmlFor={id}>
       <input id={id} {...props} className={inputClass} />
-    </Field>
-  );
-}
-
-export function TextArea({ label, hint, className, ...props }: { label: string; hint?: string; className?: string } & TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  const id = useId();
-  return (
-    <Field label={label} hint={hint} className={className} htmlFor={id}>
-      <textarea id={id} {...props} className={cn(inputClass, 'resize-y')} />
     </Field>
   );
 }
